@@ -1,16 +1,11 @@
 class Solution:
-    def subarraySum(self, nums: List[int], k: int) -> int:
-        count = 0
-        curr_prefix_sum = 0
-        prefix_sum_to_freq = defaultdict(int)
-        prefix_sum_to_freq[0] = 1
-    
-        for num in nums:
-            curr_prefix_sum += num
-
-            if curr_prefix_sum-k in prefix_sum_to_freq:
-                count += prefix_sum_to_freq[curr_prefix_sum-k]
-
-            prefix_sum_to_freq[curr_prefix_sum] += 1
-
-        return count    
+    def subarraySum(self, nums: list[int], k: int) -> int:
+        mapp = {0: 1}
+        s = 0
+        c = 0
+        for i in range(len(nums)):
+            s += nums[i]
+            if s-k in mapp:
+                c += mapp[s-k]
+            mapp[s] = mapp.get(s, 0) + 1
+        return c
